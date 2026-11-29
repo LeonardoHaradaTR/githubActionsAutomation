@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: dim_users_incremental
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: user_name
+        data_tests: [not_null]
+  - name: fct_user_events_microbatch
+    columns:
+      - name: event_id
+        data_tests: [not_null]

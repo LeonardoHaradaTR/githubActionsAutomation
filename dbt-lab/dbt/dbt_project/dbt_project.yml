@@ -1,0 +1,17 @@
+name: user_mgmt
+version: "1.0.0"
+config-version: 2
+profile: user_mgmt
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  user_mgmt:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
