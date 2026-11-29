@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: users
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
+      - name: user_events
+        # event_time lets microbatch models filter this source per batch
+        config:
+          event_time: event_time

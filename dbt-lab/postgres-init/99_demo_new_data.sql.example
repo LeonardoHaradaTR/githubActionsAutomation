@@ -1,0 +1,8 @@
+-- Not run automatically. Use it to demo incremental/microbatch runs:
+--   docker exec -i dbt_postgres psql -U dbt_admin -d dbt_lab < postgres-init/99_demo_new_data.sql.example
+-- then re-run `dbt run` and see only the new/changed rows processed.
+
+INSERT INTO raw.users (user_name, email) VALUES ('frank miller', 'frank@example.com');
+UPDATE raw.users SET user_name = 'alice m. smith', updated_at = now() WHERE email = 'alice@example.com';
+INSERT INTO raw.user_events (user_id, event_type, event_time)
+VALUES (1, 'login', now()), (6, 'login', now());

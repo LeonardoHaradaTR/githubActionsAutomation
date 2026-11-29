@@ -1,0 +1,7 @@
+.env
+authentication/
+*.pem
+*.key
+dbt/dbt_project/target/
+dbt/dbt_project/logs/
+dbt/dbt_project/dbt_packages/
